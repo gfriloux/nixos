@@ -30,7 +30,7 @@ in {
   # ici. Sur le réseau web, newt joint les conteneurs par leur nom
   # (mealie:9000), sans passer par le traefik local.
   virtualisation.oci-containers.containers.newt = {
-    image = "docker.io/fosrl/newt:1.19.1@sha256:c89f01cb387bf6c598959036cbf56306b068a43e8784345bee7398b7af8ee2e1"; # renovate
+    image = "docker.io/fosrl/newt:1.21.0@sha256:f73152e6397df90f399878ed980405e4c4d22cb69d241cb5fb14f8a3b129c84f"; # renovate
     environmentFiles = [config.sops.templates."newt.env".path];
     # Écrit quand le ping vers la passerelle passe, supprimé quand le tunnel
     # tombe : le healthcheck suit l'état du tunnel, pas seulement le process.
