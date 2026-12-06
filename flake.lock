@@ -789,11 +789,11 @@
         "snowfall-lib": "snowfall-lib"
       },
       "locked": {
-        "lastModified": 1790500057,
-        "narHash": "sha256-cqPh0wedRCeQesDVSk786lV6oz/THjxZMlO3y1jZkUc=",
+        "lastModified": 1795873895,
+        "narHash": "sha256-VFIERo/rl/TPeiJ3eJtKOJMTsi0U8cnesIfv9XgkF9g=",
         "owner": "gfriloux",
         "repo": "pgpilot",
-        "rev": "da647611ffd259cbf57de5673a55a5cd9f31e89f",
+        "rev": "25223cbb34cc0b3229f229f782494fc6cb09a8e6",
         "type": "github"
       },
       "original": {
