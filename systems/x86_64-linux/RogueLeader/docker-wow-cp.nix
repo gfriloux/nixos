@@ -20,7 +20,7 @@
 
   virtualisation.oci-containers.containers = {
     "wow-cp-bookstack" = {
-      image = "linuxserver/bookstack:26.09.20260929@sha256:7a6779d345d4d678614aa1a0a8a4d8456aeb98de10dfae700b839c3140c89f39"; # renovate
+      image = "linuxserver/bookstack:26.12.20261208@sha256:bdee00a7d882e3cedc70aee7b2c66dcdca4d0008a1f92f764f3f6396516fa7be"; # renovate
       serviceName = "wow-cp-bookstack";
       dependsOn = ["wow-cp-mariadb"];
       environmentFiles = [
