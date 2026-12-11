@@ -80,7 +80,7 @@
     };
 
     "immich-redis" = {
-      image = "redis:8-alpine@sha256:87c61606a75b9881ae72965b6c1e3a6d676294877cad108035812c34b06b7434"; # renovate
+      image = "redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2"; # renovate
       serviceName = "immich-redis";
 
       extraOptions = inputs.stc.lib.docker.mkHealthCheck {
