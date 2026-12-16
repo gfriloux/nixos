@@ -47,7 +47,7 @@
       ];
     };
     "wow-cp-mariadb" = {
-      image = "linuxserver/mariadb:11.8.10@sha256:86d717f66b8319b6505aaf7864aac806959f2689a2aba70c85639a073eb6c5e7"; # renovate
+      image = "linuxserver/mariadb:11.8.10@sha256:47ccee764b4749c5071013575333f5a24c50b0aba678179b3fd30637cbcce7ee"; # renovate
       serviceName = "wow-cp-mariadb";
       environmentFiles = [
         config.sops.secrets."services/wow-cp/env_mariadb".path
