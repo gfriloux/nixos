@@ -5,7 +5,7 @@
 }: {
   virtualisation.oci-containers.containers = {
     "borg-ui" = {
-      image = "ainullcode/borg-ui:2.4.13@sha256:118c9aa5dd02f7538876c89f1a6bb8b3664368c180f97f08146b1dbcbbd868df"; # renovate
+      image = "ainullcode/borg-ui:2.4.14@sha256:48a12403c0923bb7cc513d214e1d7e8acf76f9a2c059199eb5e1abfb0567a470"; # renovate
       serviceName = "borg-ui";
       dependsOn = ["borg-redis"];
 
