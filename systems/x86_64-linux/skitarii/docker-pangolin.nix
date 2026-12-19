@@ -224,7 +224,7 @@ in {
     };
 
     gerbil = {
-      image = "docker.io/fosrl/gerbil:1.6.0@sha256:420f5210b6d1a6d3035f15c3938b5289fee5aeff51ffdcb9b217838338908885"; # renovate
+      image = "docker.io/fosrl/gerbil:1.6.1@sha256:03f61662b13d711e2c5f54238deaafe898a718d72dcec38cf0041ad4b932d9d2"; # renovate
       dependsOn = ["pangolin"];
       cmd = [
         "--reachableAt=http://gerbil:3004"
