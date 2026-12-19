@@ -67,7 +67,7 @@ par msmtp. Serveur `mx.friloux.me`.
 | Usage | Paquets |
 |---|---|
 | Jeux | Steam (système), Heroic, Wine staging, winetricks, protonup-ng, PCSX2, Ryubing, ScummVM, DOSBox-X |
-| Bureau | Ghostty, kitty, Zen, GIMP, VLC, Vesktop, Transmission, Flameshot, Kooha, GParted |
+| Bureau | Ghostty, Zen, GIMP, VLC, Vesktop, Transmission, Flameshot, Kooha, GParted |
 | YubiKey | yubikey-manager, Yubico Authenticator, age-plugin-yubikey, pgpilot |
 | Dev | claude-code, rustup, gcc, nodejs 22, gh, git-workspace, helix, micro, nixd |
 
