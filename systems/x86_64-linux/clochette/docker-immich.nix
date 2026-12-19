@@ -29,10 +29,10 @@
         "/etc/localtime:/etc/localtime:ro"
       ];
 
-      # L'image ne déclare aucun HEALTHCHECK (vérifié avec `skopeo inspect
-      # --config`), donc sans ça le health-watch ne surveille rien. curl est
-      # présent dans l'image (/usr/bin/curl) et /api/server/ping ne demande
-      # pas d'authentification.
+      # L'image déclare son propre HEALTHCHECK (immich-healthcheck, même ping),
+      # mais sans période de démarrage : sur le disque SMR, un boot lent passerait
+      # unhealthy et le health-watch tuerait le conteneur. On le redéfinit pour
+      # le startPeriod.
       extraOptions = inputs.stc.lib.docker.mkHealthCheck {
         cmd = "curl -f http://localhost:2283/api/server/ping";
         startPeriod = "60s";
