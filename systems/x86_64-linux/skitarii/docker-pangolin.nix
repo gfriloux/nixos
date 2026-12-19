@@ -255,7 +255,7 @@ in {
     };
 
     traefik = {
-      image = "traefik:v3.8.0@sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17"; # renovate
+      image = "traefik:v3.8.3@sha256:06107e29a84b949f5c194b49407c5d09370ebc7e43d4fb1ae2b4652231cf7fb7"; # renovate
       dependsOn = ["gerbil" "crowdsec"];
       cmd = ["--configFile=/etc/traefik/traefik_config.yml"];
       volumes = [
