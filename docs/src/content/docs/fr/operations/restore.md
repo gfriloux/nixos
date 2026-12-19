@@ -58,12 +58,16 @@ mêmes 9 883 assets que la production, avec toutes les extensions (`vchord`
 0.5.3, `vector` 0.8.1).
 
 1. Arrêter le serveur et la base : `systemctl stop immich-server immich-postgres`
+
 2. Mettre l'ancien datadir de côté, s'il existe :
    `mv /srv/docker/photos.friloux.me/db /srv/docker/photos.friloux.me/db.old`
+
 3. Extraire l'archive (voir plus haut), puis recréer le datadir vide :
    `systemd-tmpfiles --create`
+
 4. Démarrer la base seule : `systemctl start immich-postgres`. Elle initialise
    un cluster vide avec le rôle `immich` et une base `immich` vide.
+
 5. Charger le dump dans **`immich`** :
 
    ```bash
@@ -95,9 +99,11 @@ restauration n'a pas été rejouée dessus.
 
 1. Arrêter BookStack et le job de dump :
    `systemctl stop wow-cp-bookstack wow-cp-mysqldump`
+
 2. Reconstruire la base comme pour Immich : arrêter `wow-cp-mariadb`, mettre
    `db/` de côté, extraire, `systemd-tmpfiles --create`, démarrer
    `wow-cp-mariadb`.
+
 3. Créer la base et charger le dump, sans sa première ligne :
 
    ```bash
@@ -111,6 +117,7 @@ restauration n'a pas été rejouée dessus.
 4. Vérifier que l'utilisateur MariaDB de BookStack (dans
    `services/wow-cp/env_bookstack`) existe et a les droits sur `bookstackapp`.
    Le test n'a pas couvert cette étape.
+
 5. Tout redémarrer : `systemctl start wow-cp-bookstack wow-cp-mysqldump`
 
 Pièges :

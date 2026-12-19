@@ -58,12 +58,16 @@ Tested on 2026-10-25: a dump restored into a scratch container held the same
 `vector` 0.8.1).
 
 1. Stop the server and the database: `systemctl stop immich-server immich-postgres`
+
 2. Move the old datadir aside, if there is one:
    `mv /srv/docker/photos.friloux.me/db /srv/docker/photos.friloux.me/db.old`
+
 3. Extract the archive (see above), then recreate the empty datadir:
    `systemd-tmpfiles --create`
+
 4. Start only the database: `systemctl start immich-postgres`. It initialises
    an empty cluster with the `immich` role and an empty `immich` database.
+
 5. Load the dump into **`immich`**:
 
    ```bash
@@ -95,8 +99,10 @@ replayed on it.
 
 1. Stop BookStack and the dump job:
    `systemctl stop wow-cp-bookstack wow-cp-mysqldump`
+
 2. Rebuild the database the same way as Immich: stop `wow-cp-mariadb`, move
    `db/` aside, extract, `systemd-tmpfiles --create`, start `wow-cp-mariadb`.
+
 3. Create the database and load the dump, dropping its first line:
 
    ```bash
@@ -110,6 +116,7 @@ replayed on it.
 4. Check that the MariaDB user BookStack logs in with (from
    `services/wow-cp/env_bookstack`) exists and has rights on `bookstackapp`.
    This step was not covered by the test.
+
 5. Start everything again: `systemctl start wow-cp-bookstack wow-cp-mysqldump`
 
 Pitfalls:
