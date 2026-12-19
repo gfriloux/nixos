@@ -1,4 +1,4 @@
-_: {
+{pkgs, ...}: {
   # IPv4 en DHCP. L'IPv6 est statique : OVH n'envoie pas de router
   # advertisement sur ce VPS.
   networking = {
@@ -31,4 +31,16 @@ _: {
 
   # SSH joignable uniquement via le tailnet (tailscale0, de confiance).
   services.openssh.openFirewall = false;
+
+  tabularium.exposure = {
+    openssh = {
+      exposed = false;
+      reason = "reachable through tailscale0 only (openFirewall = false)";
+    };
+    curl = {
+      package = pkgs.curl;
+      exposed = false;
+      reason = "in the closure of tailscale through iproute2 and elfutils, not on its network path";
+    };
+  };
 }

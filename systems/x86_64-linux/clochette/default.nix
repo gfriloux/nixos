@@ -6,6 +6,7 @@
 }: {
   imports = [
     inputs.sops-nix.nixosModules.sops
+    inputs.tabularium.nixosModules.default
     inputs.stc.nixosModules.relics-docker-notify
     inputs.stc.nixosModules.relics-hardening-ssh
     inputs.stc.nixosModules.relics-heartbeat
@@ -79,6 +80,18 @@
   };
 
   networking.firewall.trustedInterfaces = ["tailscale0"];
+
+  tabularium.exposure = {
+    openssh = {
+      exposed = false;
+      reason = "reachable through tailscale0 only (openFirewall = false)";
+    };
+    curl = {
+      package = pkgs.curl;
+      exposed = false;
+      reason = "in the closure of tailscale through iproute2 and elfutils, not on its network path";
+    };
+  };
 
   virtualisation = {
     # Pas d'autoPrune : son timer hebdo est Persistent, donc il rattrape au boot

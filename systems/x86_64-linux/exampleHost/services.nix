@@ -64,4 +64,10 @@
     };
     tailscale.enable = true;
   };
+
+  tabularium.exposure.curl = {
+    package = pkgs.curl;
+    exposed = false;
+    reason = "in the closure of tailscale through iproute2 and elfutils, not on its network path";
+  };
 }

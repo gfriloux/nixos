@@ -6,6 +6,7 @@
 }: {
   imports = [
     inputs.sops-nix.nixosModules.sops
+    inputs.tabularium.nixosModules.default
     inputs.disko.nixosModules.disko
     inputs.stc.nixosModules.relics-zfs
     inputs.stc.nixosModules.relics-smart

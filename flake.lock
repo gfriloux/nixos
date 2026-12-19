@@ -888,11 +888,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797685347,
-        "narHash": "sha256-yFyYOAl3CF/8L8P45fGoLj8fTEkEniUHZuTRBZNanyg=",
+        "lastModified": 1797699052,
+        "narHash": "sha256-3u3kZU5TUaR3sZs2A5wQjmifwyeG92ouftfOSJ2TqMY=",
         "owner": "gfriloux",
         "repo": "tabularium",
-        "rev": "49777abfb26099be17dea336ee4d88bdc4119177",
+        "rev": "b3df8a8980205367e1098bdb3451c2c72ec221eb",
         "type": "github"
       },
       "original": {
