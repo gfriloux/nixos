@@ -8,7 +8,7 @@ Tailscale SaaS, compte GitHub `gfriloux`.
 | Machine | Tailnet | SSH |
 |---|---|---|
 | exampleHost | oui | local |
-| clochette | oui, `clochette` | tailnet seulement (`100.64.0.0/10` + `tailscale0` de confiance) |
+| clochette | oui, `clochette` | tailnet seulement (`tailscale0` de confiance) |
 | skitarii | oui, `skitarii` | tailnet seulement (`tailscale0` de confiance) |
 | RogueLeader | **non** | LAN, `192.168.0.10` |
 
@@ -47,5 +47,4 @@ Diagnostic, une fois connecté :
 ```bash
 tailscale status
 ip link show tailscale0
-sudo nft list ruleset | grep -A3 100.64     # clochette
 ```

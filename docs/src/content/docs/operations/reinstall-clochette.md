@@ -14,7 +14,7 @@ Step 5 wipes clochette's disk. Immich is down until the Borg restore
 | Disk | `/dev/sda`, BIOS, GPT + EF02 (`disko.nix`) |
 | Console | Dedibox serial, kernel on `ttyS1` |
 | sops | age key derived from `/etc/ssh/ssh_host_ed25519_key` |
-| SSH | Tailscale only (`100.64.0.0/10`) |
+| SSH | Tailscale only (trusted `tailscale0`) |
 
 ## Before
 

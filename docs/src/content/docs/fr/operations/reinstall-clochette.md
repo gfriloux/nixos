@@ -14,7 +14,7 @@ restauration Borg (étape 9).
 | Disque | `/dev/sda`, BIOS, GPT + EF02 (`disko.nix`) |
 | Console | série Dedibox, noyau sur `ttyS1` |
 | sops | clé age dérivée de `/etc/ssh/ssh_host_ed25519_key` |
-| SSH | Tailscale seulement (`100.64.0.0/10`) |
+| SSH | Tailscale seulement (`tailscale0` de confiance) |
 
 ## Avant
 

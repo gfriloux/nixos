@@ -119,7 +119,7 @@ just install_skitarii    # through the tailnet, ssh block pins the key
 
 The deploy user is `guillaume` via SSH. Always keep a root shell open before applying changes that touch sudo or user config.
 
-clochette and skitarii SSH are accessible **only via Tailscale** (`100.64.0.0/10`). skitarii is installed from the OVH rescue (disk is `sdb` there, `sda` in normal boot) — see `docs/src/content/docs/operations/reinstall-skitarii.md`. RogueLeader is accessible on the local network (`192.168.0.10`).
+clochette and skitarii SSH are accessible **only via Tailscale** (trusted `tailscale0`, `openFirewall = false`). skitarii is installed from the OVH rescue (disk is `sdb` there, `sda` in normal boot) — see `docs/src/content/docs/operations/reinstall-skitarii.md`. RogueLeader is accessible on the local network (`192.168.0.10`).
 
 ## Preferences
 

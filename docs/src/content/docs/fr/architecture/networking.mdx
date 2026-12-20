@@ -20,11 +20,6 @@ Détail du routage web : [Passerelle](/nixos/fr/skitarii/gateway/).
 
 ## Tailscale
 
-`tailscale0` est dans `trustedInterfaces` sur clochette et skitarii. clochette
-accepte aussi explicitement le port 22 depuis la plage du tailnet :
-
-```nix
-networking.firewall.extraInputRules = ''
-  ip saddr 100.64.0.0/10 tcp dport 22 accept
-'';
-```
+`tailscale0` est dans `trustedInterfaces` sur clochette et skitarii, et
+`services.openssh.openFirewall` est désactivé : le port 22 ne répond que sur le
+tailnet.
