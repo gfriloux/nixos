@@ -65,9 +65,39 @@
     tailscale.enable = true;
   };
 
-  tabularium.exposure.curl = {
-    package = pkgs.curl;
-    exposed = false;
-    reason = "in the closure of tailscale through iproute2 and elfutils, not on its network path";
+  tabularium.exposure = {
+    curl = {
+      package = pkgs.curl;
+      exposed = false;
+      reason = "in the closure of tailscale through iproute2 and elfutils, not on its network path";
+    };
+    orca = {
+      exposed = false;
+      reason = "local screen reader, no network input";
+    };
+    pcscd = {
+      exposed = false;
+      reason = "local unix socket only, smart card reader";
+    };
+    pipewire = {
+      exposed = false;
+      reason = "local unix sockets only, no network module";
+    };
+    power-profiles-daemon = {
+      exposed = false;
+      reason = "system D-Bus only, power profiles";
+    };
+    speechd = {
+      exposed = false;
+      reason = "local unix socket only, speech synthesis";
+    };
+    udisks2 = {
+      exposed = false;
+      reason = "system D-Bus only, local disks";
+    };
+    upower = {
+      exposed = false;
+      reason = "system D-Bus only, battery state";
+    };
   };
 }
