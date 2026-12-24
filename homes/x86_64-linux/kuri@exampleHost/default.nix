@@ -118,6 +118,7 @@
       #fido2-manage
       vesktop
       pcsx2
+      herdr-desktop
       (writeShellScriptBin "rbw-wrapper" ''
         export RBW_EMAIL="$(cat ${config.sops.secrets."mail/address".path})"
         export RBW_SERVER="$(cat ${config.sops.secrets."rbw/server".path})"
