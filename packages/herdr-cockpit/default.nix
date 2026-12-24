@@ -37,6 +37,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
     find .. -mindepth 1 -maxdepth 1 ! -name tui -exec cp -R {} $root/herdr/ \;
     mv $out/bin/cockpit $root/herdr/bin/cockpit
     ln -s $root/herdr/bin/cockpit $out/bin/cockpit
+    # Without it the hub takes the binary for a stale one and tries to
+    # download the release's over it, into the read-only store.
+    echo ${finalAttrs.version} > $root/herdr/bin/.version
   '';
 
   meta = {

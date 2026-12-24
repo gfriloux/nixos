@@ -135,6 +135,10 @@
     file.".mailcap".source = ./mailcap;
   };
 
+  # cockpit looks for its scripts through this link; `cockpit doctor` fails
+  # without it and offers to point it at a copy that ships a generic-linux binary.
+  xdg.configFile."cockpit/herdr".source = "${pkgs.kuri.herdr-cockpit}/share/cockpit/herdr";
+
   fonts = {
     fontconfig.enable = true;
   };
