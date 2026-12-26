@@ -16,6 +16,7 @@
     inputs.notmuch-tv.homeManagerModules.default
     ./ssh.nix
     ./mail.nix
+    ./minitel.nix
   ];
 
   stc = {
