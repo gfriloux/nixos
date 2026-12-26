@@ -29,11 +29,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792313763,
-        "narHash": "sha256-2Fu1gH5XOsH/+A5+b52HuhWBlSjiz/M+Qbpynb6f934=",
+        "lastModified": 1798305842,
+        "narHash": "sha256-lMeHHpKp4rbuBeT4Ef5qpS0YxBDmtCBqjkUwbLarK90=",
         "owner": "gfriloux",
         "repo": "astropath",
-        "rev": "ff59a5daf98abe661bca464728ee14ad5bb2f67c",
+        "rev": "bdb87f46119316b99989f05586fb667f1ee65a5c",
         "type": "github"
       },
       "original": {
