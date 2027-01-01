@@ -65,6 +65,9 @@
       };
     };
     tailscale.enable = true;
+    # On by default on a graphical host, and it brings 645 MiB of mbrola
+    # voices for a screen reader (orca) that is off here.
+    speechd.enable = false;
   };
 
   tabularium.exposure = {
@@ -88,10 +91,6 @@
     power-profiles-daemon = {
       exposed = false;
       reason = "system D-Bus only, power profiles";
-    };
-    speechd = {
-      exposed = false;
-      reason = "local unix socket only, speech synthesis";
     };
     udisks2 = {
       exposed = false;
