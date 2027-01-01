@@ -33,6 +33,10 @@
   nixpkgs.overlays = [
     (_: prev: {
       tesseract = prev.tesseract.override {enableLanguages = ["eng" "fra" "osd"];};
+      # quickemu carries its own qemu, built with smbdSupport. Ryoku's "vm"
+      # set also installs the plain one: the same 990 MiB twice. With this
+      # both resolve to quickemu's build, which the binary cache has.
+      qemu = prev.qemu.override {smbdSupport = true;};
     })
   ];
 
