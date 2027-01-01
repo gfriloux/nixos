@@ -12,7 +12,7 @@ hardware.graphics = {
   enable32Bit = true;
   extraPackages = with pkgs; [ libvdpau libva-vdpau-driver ];
 };
-services.xserver.enable = false;   # Plasma on Wayland (KMS), SDDM in Wayland mode
+services.xserver.enable = false;   # Ryoku on Wayland (KMS), SDDM in Wayland mode
 ```
 
 ```bash
