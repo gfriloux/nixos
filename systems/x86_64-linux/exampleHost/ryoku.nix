@@ -27,6 +27,15 @@
     (inputs.ryoku.packages.${pkgs.stdenv.hostPlatform.system}.ryofiles.overrideAttrs {doCheck = false;})
   ];
 
+  # Ryoku installs tesseract for its screenshot OCR, with no option to decline.
+  # nixpkgs ships it with every language model, 1 GiB of them. Ryoku's own
+  # installer image narrows it the same way.
+  nixpkgs.overlays = [
+    (_: prev: {
+      tesseract = prev.tesseract.override {enableLanguages = ["eng" "fra" "osd"];};
+    })
+  ];
+
   # Without a default, xdg-open picks the first https handler by name. Any
   # package shipping one that sorts before zen-beta.desktop takes the links:
   # DMS's dms-open.desktop did, and they vanished without an error.
