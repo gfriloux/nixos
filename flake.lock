@@ -1208,11 +1208,11 @@
         "zen-browser": "zen-browser"
       },
       "locked": {
-        "lastModified": 1797673479,
-        "narHash": "sha256-mOk/dcNNuOuAQx4xzgeq/Citwtva0OdaBqxbtdZQe+k=",
+        "lastModified": 1798801503,
+        "narHash": "sha256-JwO2xlJ2Oq9uPu/+mZ2+7Q5N0DIhl2m8+9KpPGet3DA=",
         "owner": "gfriloux",
         "repo": "stc",
-        "rev": "2a0ae50b397543a511598de0880865cd744ccedd",
+        "rev": "0dd713c1ce789a59ed5be91746294d2b4b8c90e1",
         "type": "github"
       },
       "original": {
