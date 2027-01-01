@@ -23,6 +23,9 @@
       desktop.enable = true;
     };
     relics.yubikey.enable = true;
+    # Ghostty has no font-family set and draws with its built-in JetBrains
+    # Mono; the relic's font set (Iosevka twice, 2 GiB) was read by nothing.
+    relics.gui.ghostty.fonts.enable = false;
   };
   pgpilot.pgpilot.enable = true;
 
