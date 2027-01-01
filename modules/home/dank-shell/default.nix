@@ -58,5 +58,11 @@ in {
           customThemeFile = "${./themes/catppuccin.json}";
         };
     };
+
+    # Le service DMS est lié à graphical-session.target, donc à toute session
+    # graphique. Sans cette condition il démarre aussi sous Ryoku (Hyprland,
+    # niri), par-dessus le shell de Ryoku, et les deux se disputent le bus
+    # org.freedesktop.Notifications.
+    systemd.user.services.dms.Unit.ConditionEnvironment = "XDG_CURRENT_DESKTOP=KDE";
   };
 }

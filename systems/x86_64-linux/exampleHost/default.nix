@@ -14,6 +14,7 @@
     inputs.stc.nixosModules.cogitator-gaming
     ./boot.nix
     ./disko.nix
+    ./ryoku.nix
     ./services.nix
     ./users.nix
   ];
