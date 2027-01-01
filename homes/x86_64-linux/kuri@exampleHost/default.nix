@@ -11,8 +11,6 @@
     inputs.stc.homeModules.relics-yubikey-user
     inputs.sops-nix.homeManagerModules.sops
     inputs.pgpilot.homeModules.pgpilot
-    inputs.stc.homeModules.relics-plasma-manager
-    inputs.noosphere.homeModules.default
     inputs.notmuch-tv.homeManagerModules.default
     ./ssh.nix
     ./mail.nix
@@ -24,14 +22,9 @@
       enginseer.enable = true;
       desktop.enable = true;
     };
-    relics = {
-      yubikey.enable = true;
-      plasmaManager.enable = true;
-    };
+    relics.yubikey.enable = true;
   };
   pgpilot.pgpilot.enable = true;
-
-  kuri.dank-shell.enable = true;
 
   programs.ghostty = {
     settings.copy-on-select = "clipboard";
@@ -77,7 +70,6 @@
       glibcLocales
       imagemagick
       folder-color-switcher
-      catppuccin-kde
       dconf
       dconf-editor
       pinentry-qt
@@ -181,22 +173,10 @@
   };
 
   programs = {
-    noosphere.enable = true;
     claude-code = {
       enable = true;
     };
     home-manager.enable = true;
-    plasma = {
-      workspace = {
-        lookAndFeel = "Catppuccin-Mocha-Global";
-        colorScheme = "CatppuccinMocha";
-        iconTheme = "Papirus-Dark";
-        cursor = {
-          theme = "Catppuccin-Mocha-Dark-Cursors";
-          size = 24;
-        };
-      };
-    };
     git = {
       signing = {
         key = "52381C92A5071464F3160D257D4216D8BDDA9A09";

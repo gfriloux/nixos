@@ -12,7 +12,7 @@ description: L'environnement de kuri sur exampleHost, secrets, SSH, fish, git, m
 | `mail.nix` | Compte friloux : offlineimap, notmuch, aerc, alot, msmtp |
 
 Modules STC importés : `cogitator-enginseer` (outils CLI, SSH multiplexé),
-`cogitator-desktop`, `relics-yubikey-user`, `relics-plasma-manager`.
+`cogitator-desktop`, `relics-yubikey-user`.
 
 ## Secrets
 

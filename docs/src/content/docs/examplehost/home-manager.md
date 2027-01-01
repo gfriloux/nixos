@@ -12,7 +12,7 @@ description: kuri's environment on exampleHost, secrets, SSH, fish, git, mail, s
 | `mail.nix` | friloux account: offlineimap, notmuch, aerc, alot, msmtp |
 
 Imported STC modules: `cogitator-enginseer` (CLI tools, SSH multiplexing),
-`cogitator-desktop`, `relics-yubikey-user`, `relics-plasma-manager`.
+`cogitator-desktop`, `relics-yubikey-user`.
 
 ## Secrets
 

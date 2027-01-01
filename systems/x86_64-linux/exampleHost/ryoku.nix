@@ -27,9 +27,9 @@
     (inputs.ryoku.packages.${pkgs.stdenv.hostPlatform.system}.ryofiles.overrideAttrs {doCheck = false;})
   ];
 
-  # Without a default, xdg-open picks the first https handler by name, and
-  # that is dms-open.desktop: it hands the link to the DMS shell, which only
-  # starts under KDE. Links opened from any app then vanish without an error.
+  # Without a default, xdg-open picks the first https handler by name. Any
+  # package shipping one that sorts before zen-beta.desktop takes the links:
+  # DMS's dms-open.desktop did, and they vanished without an error.
   xdg.mime.defaultApplications = {
     "x-scheme-handler/http" = "zen-beta.desktop";
     "x-scheme-handler/https" = "zen-beta.desktop";
