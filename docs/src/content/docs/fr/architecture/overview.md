@@ -11,7 +11,6 @@ Flake [snowfall-lib](https://github.com/snowfallorg/lib), quatre machines.
 ```text
 systems/x86_64-linux/<machine>/        # une config NixOS par machine
 homes/x86_64-linux/<user>@<machine>/   # une config Home Manager par utilisateur
-modules/home/dank-shell/               # seul module local (barre de bureau)
 secrets/                               # sops, un fichier par machine
 ```
 
@@ -25,8 +24,8 @@ snowfall-lib n'injecte pas les modules : chaque machine importe ceux qu'elle uti
 | `sops-nix` | Secrets chiffrés age |
 | `disko` | Partitionnement déclaratif |
 | `home-manager` | Environnements utilisateur |
-| `dms` | Barre de bureau DankMaterialShell |
-| `pgpilot`, `noosphere`, `astropath` | Outils perso |
+| `ryoku` | Bureau Ryoku sur exampleHost |
+| `pgpilot` | Outil perso |
 
 ## Déployer
 

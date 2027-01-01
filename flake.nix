@@ -26,15 +26,6 @@
       url = "github:gfriloux/pgpilot";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    astropath = {
-      url = "github:gfriloux/astropath";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    noosphere.url = "github:gfriloux/noosphere";
     tabularium = {
       url = "github:gfriloux/tabularium";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -12,7 +12,7 @@ description: Ryoku desktop on Wayland, SDDM, apps, what it owns against Home Man
 | `updateFlake` | this repository | The Hub updates this flake |
 | `/etc/nixos` | link to this repository | The Hub's app and time zone pages read `/etc/nixos`, hardcoded |
 | `services.xserver.xkb.layout` | `fr` | Read by the SDDM greeter |
-| `xdg.mime.defaultApplications` | `zen-beta.desktop` | Without a default, links go to `dms-open.desktop` and vanish |
+| `xdg.mime.defaultApplications` | `zen-beta.desktop` | Without a default, `xdg-open` takes the first `https` handler by name, whatever gets installed |
 | `cogitator.workstation.desktop` | `external` | STC brings hardening and YubiKey, not a desktop |
 
 Effective config (evaluated): SDDM on Wayland with the `ryoku` theme, default session `ryoku-umbriel`, `services.xserver.enable = false`, Pipewire with its PulseAudio layer, XDG portals, gvfs.

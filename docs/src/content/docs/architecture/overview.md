@@ -11,7 +11,6 @@ sidebar:
 ```text
 systems/x86_64-linux/<machine>/        # one NixOS config per machine
 homes/x86_64-linux/<user>@<machine>/   # one Home Manager config per user
-modules/home/dank-shell/               # only local module (desktop bar)
 secrets/                               # sops, one file per machine
 ```
 
@@ -25,8 +24,8 @@ snowfall-lib does not inject modules: each machine imports the ones it uses.
 | `sops-nix` | age-encrypted secrets |
 | `disko` | Declarative partitioning |
 | `home-manager` | User environments |
-| `dms` | DankMaterialShell desktop bar |
-| `pgpilot`, `noosphere`, `astropath` | Personal tools |
+| `ryoku` | Ryoku desktop on exampleHost |
+| `pgpilot` | Personal tool |
 
 ## Deploy
 

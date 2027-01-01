@@ -12,7 +12,7 @@ description: Bureau Ryoku sous Wayland, SDDM, applications, ce qu'il possède fa
 | `updateFlake` | ce dépôt | Le Hub met à jour ce flake |
 | `/etc/nixos` | lien vers ce dépôt | Les pages applications et fuseau horaire du Hub lisent `/etc/nixos`, en dur |
 | `services.xserver.xkb.layout` | `fr` | Lu par l'écran de connexion SDDM |
-| `xdg.mime.defaultApplications` | `zen-beta.desktop` | Sans valeur par défaut, les liens partent vers `dms-open.desktop` et se perdent |
+| `xdg.mime.defaultApplications` | `zen-beta.desktop` | Sans valeur par défaut, `xdg-open` prend le premier gestionnaire `https` par ordre alphabétique, quel que soit le paquet qui l'installe |
 | `cogitator.workstation.desktop` | `external` | STC apporte le durcissement et la YubiKey, pas de bureau |
 
 Config effective (évaluée) : SDDM sous Wayland avec le thème `ryoku`, session par défaut `ryoku-umbriel`, `services.xserver.enable = false`, Pipewire avec sa couche PulseAudio, portails XDG, gvfs.
