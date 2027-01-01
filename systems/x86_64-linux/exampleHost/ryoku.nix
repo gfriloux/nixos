@@ -16,7 +16,6 @@
       ryoni.enable = true;
       ryomanager.enable = true;
       ryoport.enable = true;
-      ryotunes.enable = true;
     };
   };
 
@@ -27,6 +26,15 @@
   environment.systemPackages = [
     (inputs.ryoku.packages.${pkgs.stdenv.hostPlatform.system}.ryofiles.overrideAttrs {doCheck = false;})
   ];
+
+  # Without a default, xdg-open picks the first https handler by name, and
+  # that is dms-open.desktop: it hands the link to the DMS shell, which only
+  # starts under KDE. Links opened from any app then vanish without an error.
+  xdg.mime.defaultApplications = {
+    "x-scheme-handler/http" = "zen-beta.desktop";
+    "x-scheme-handler/https" = "zen-beta.desktop";
+    "text/html" = "zen-beta.desktop";
+  };
 
   # The Hub's app and time zone pages ignore updateFlake and read /etc/nixos,
   # hardcoded. Without this link they fail with "Could not read Ryoku app
