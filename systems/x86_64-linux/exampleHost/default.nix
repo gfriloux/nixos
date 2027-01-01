@@ -104,6 +104,11 @@
     };
   };
 
+  documentation = {
+    doc.enable = false;
+    info.enable = false;
+  };
+
   environment.systemPackages = with pkgs; [
     xwayland-satellite
     wl-clipboard
