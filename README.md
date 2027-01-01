@@ -18,7 +18,7 @@ host-specific layer that wires them together.
 
 | Host | Role | Notable |
 |---|---|---|
-| `exampleHost` | Workstation | ZFS mirror, AMD GPU, Plasma 6, gaming profile, YubiKey |
+| `exampleHost` | Workstation | ZFS mirror, AMD GPU, Ryoku, gaming profile, YubiKey |
 | `clochette` | Scaleway VPS, public services | Docker, published through the pangolin gateway (newt), SSH over Tailscale only |
 | `RogueLeader` | Home server | Docker, published through the pangolin gateway (newt), Borg backups |
 | `skitarii` | OVH VPS, gateway | pangolin + gerbil + Traefik + CrowdSec, SSH over Tailscale only |

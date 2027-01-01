@@ -136,9 +136,24 @@
     file.".mailcap".source = ./mailcap;
   };
 
-  # cockpit looks for its scripts through this link; `cockpit doctor` fails
-  # without it and offers to point it at a copy that ships a generic-linux binary.
-  xdg.configFile."cockpit/herdr".source = "${pkgs.kuri.herdr-cockpit}/share/cockpit/herdr";
+  xdg.configFile = {
+    # cockpit looks for its scripts through this link; `cockpit doctor` fails
+    # without it and offers to point it at a copy that ships a generic-linux binary.
+    "cockpit/herdr".source = "${pkgs.kuri.herdr-cockpit}/share/cockpit/herdr";
+
+    # No gtk block and no btop.conf: Ryoku's materializer rewrites
+    # gtk-{3,4}.0/settings.ini and btop/btop.conf at every Ryoku login. A file
+    # Home Manager also owns there makes its activation fail ("would be
+    # clobbered") at the next boot.
+    "btop/btop.conf".enable = false;
+
+    # Same fight over fish/config.fish, which Ryoku owns. Ryoku's file sources
+    # user.fish last and never writes it, so Home Manager's fish config goes
+    # there. Without it the shell loses direnv, atuin, the ssh-agent socket and
+    # the workspace secrets.
+    "fish/config.fish".enable = false;
+    "fish/user.fish".source = config.xdg.configFile."fish/config.fish".source;
+  };
 
   fonts = {
     fontconfig.enable = true;
@@ -150,24 +165,9 @@
     entries = lib.mkForce [];
   };
 
-  gtk = {
-    enable = true;
-
-    font = {
-      name = "Iosevka";
-      package = pkgs.iosevka;
-      size = 7;
-    };
-
-    gtk4 = {
-      extraConfig = {
-        Settings = ''
-          gtk-application-prefer-dark-theme=1
-        '';
-      };
-      theme = null; # adopts new HM default (stateVersion < 26.05 uses config.gtk.theme)
-    };
-  };
+  # Ryoku's config.fish already sets up the fish colours from the Hub palette.
+  # user.fish loads after it and would override them.
+  catppuccin.fish.enable = false;
 
   systemd.user.targets.tray = {
     Unit = {
@@ -208,8 +208,17 @@
         name = "Guillaume Friloux";
       };
     };
+    # Ryoku's config.fish already sets these up (eza, zoxide as cd). user.fish
+    # loads after it and would override each one.
+    lsd.enableFishIntegration = false;
+    zoxide.enableFishIntegration = false;
     fish = {
       enable = true;
+      # mkForce: STC's enginseer profile puts its oh-my-posh init in shellInit
+      # at normal priority, and it would replace Ryoku's starship prompt. This
+      # also drops the ssh-agent module's SSH_AUTH_SOCK fallback, which
+      # shellInitLast below sets unconditionally anyway.
+      shellInit = lib.mkForce "";
       plugins = [
         {
           name = "nix-env";

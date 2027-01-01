@@ -45,6 +45,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    # No nixpkgs follows: Ryoku's Hyprland, its plugins and its Quickshell
+    # must come from the package set it pins, or the plugin ABI breaks.
+    ryoku.url = "github:Ryoku-dev/Ryoku-on-NixOS";
   };
 
   outputs = inputs:

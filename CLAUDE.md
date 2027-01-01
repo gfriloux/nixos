@@ -5,7 +5,7 @@
 Snowfall-lib flake with four systems:
 
 - `clochette` — dedicated server (Scaleway Dedibox), Docker-based services published through the pangolin gateway
-- `exampleHost` — desktop workstation (ZFS mirror, AMD GPU, Plasma 6)
+- `exampleHost` — desktop workstation (ZFS mirror, AMD GPU, Ryoku desktop)
 - `RogueLeader` — local dedicated server, Docker-based services
 - `skitarii` — VPS (OVH VPS-1), pangolin gateway: single entry point for every public web service
 

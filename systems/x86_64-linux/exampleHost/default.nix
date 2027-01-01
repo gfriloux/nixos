@@ -14,6 +14,7 @@
     inputs.stc.nixosModules.cogitator-gaming
     ./boot.nix
     ./disko.nix
+    ./ryoku.nix
     ./services.nix
     ./users.nix
   ];
@@ -65,10 +66,6 @@
   stc = {
     relics = {
       zfs.enable = true;
-      plasma6 = {
-        keyboardLayout = "fr";
-        sddmTheme = "catppuccin-mocha-mauve";
-      };
       amdGpu.initrd = true;
 
       # The pool only turns DEGRADED once a disk has already failed; SMART
@@ -85,12 +82,12 @@
         '';
       };
     };
-    # Workstation profile: Plasma desktop + hardening (kernel/network/modules) +
-    # YubiKey. Filesystem hardening stays off — hidepid=2 / /tmp noexec would
-    # break KDE polkit and Steam/Proton on this gaming desktop.
+    # Workstation profile: hardening (kernel/network/modules) + YubiKey. The
+    # desktop is Ryoku (ryoku.nix), hence "external". Filesystem hardening
+    # stays off — /tmp noexec would break Steam/Proton on this gaming desktop.
     cogitator.workstation = {
       enable = true;
-      desktop = "plasma";
+      desktop = "external";
       hardening.filesystem.enable = false;
     };
     cogitator.gaming.enable = true;

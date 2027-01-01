@@ -3,7 +3,9 @@
   pkgs,
   ...
 }: {
-  environment.systemPackages = [pkgs.catppuccin-sddm];
+  # The Flatpak front end. Plasma used to pull it in; it is the only KDE
+  # application kept on this host.
+  environment.systemPackages = [pkgs.kdePackages.discover];
 
   sops.secrets."services/zrepl/ssh-key" = {};
 

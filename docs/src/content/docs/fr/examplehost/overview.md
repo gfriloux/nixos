@@ -1,6 +1,6 @@
 ---
 title: "exampleHost"
-description: Poste de travail. NixOS, Plasma 6, miroir ZFS, GPU AMD.
+description: Poste de travail. NixOS, Ryoku, miroir ZFS, GPU AMD.
 sidebar:
   order: 1
   label: "Vue d’ensemble"
@@ -9,13 +9,14 @@ sidebar:
 | | |
 |---|---|
 | Utilisateur | `kuri`, fish, groupes `users` `networkmanager` `video` `audio` `docker` `wheel` `dialout` |
-| Relics STC | `zfs`, `plasma6` (clavier fr, sddm `catppuccin-mocha-mauve`), `amdGpu` (initrd) |
-| Profils STC | `cogitator.workstation` (Plasma, durcissement, YubiKey ; durcissement du système de fichiers coupé pour polkit KDE et Steam/Proton), `cogitator.gaming` |
+| Relics STC | `zfs`, `amdGpu` (initrd), `smart` |
+| Profils STC | `cogitator.workstation` (durcissement, YubiKey, `desktop = "external"` ; durcissement du système de fichiers coupé pour Steam/Proton), `cogitator.gaming` |
+| Bureau | Ryoku (`ryoku.nix`), session par défaut Umbriel |
 | Services | Docker (pilote de stockage ZFS), zrepl (tire les snapshots depuis storage2), Tailscale, flatpak |
 | sops | clé age `/etc/sops/age/keys.txt`, n'ouvre que `kuri_exampleHost.yaml` |
 | Home Manager | `homes/x86_64-linux/kuri@exampleHost/`, voir [Home Manager](/nixos/fr/examplehost/home-manager/) |
 
-Pages : [ZFS](/nixos/fr/examplehost/zfs/), [GPU AMD](/nixos/fr/examplehost/amd-gpu/), [Plasma 6](/nixos/fr/examplehost/plasma6/).
+Pages : [ZFS](/nixos/fr/examplehost/zfs/), [GPU AMD](/nixos/fr/examplehost/amd-gpu/), [Ryoku](/nixos/fr/examplehost/ryoku/).
 
 ## Secrets Home Manager
 
