@@ -81,9 +81,6 @@
       transmission_4-qt
       heroic
       scummvm
-      ryubing
-      winetricks
-      wineWow64Packages.staging
       appimage-run
       steam-run
       flatpak-builder
