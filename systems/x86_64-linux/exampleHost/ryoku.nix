@@ -26,6 +26,10 @@
   # The Hub therefore shows RyoFiles as unticked.
   environment.systemPackages = [
     (inputs.ryoku.packages.${pkgs.stdenv.hostPlatform.system}.ryofiles.overrideAttrs {doCheck = false;})
+    # Ryoku's hikari package ships no store engine (only its AppImage does),
+    # and hikarid looks for them on PATH. Without this the Epic sign-in fails
+    # with "legendary not found".
+    pkgs.legendary-gl
   ];
 
   # Ryoku installs tesseract for its screenshot OCR, with no option to decline.
