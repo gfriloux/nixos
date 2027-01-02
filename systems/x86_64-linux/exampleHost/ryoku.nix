@@ -16,6 +16,7 @@
       ryoni.enable = true;
       ryomanager.enable = true;
       ryoport.enable = true;
+      hikari.enable = true;
     };
   };
 
